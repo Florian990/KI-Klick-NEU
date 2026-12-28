@@ -48,7 +48,7 @@ const questions: QuizQuestion[] = [
       { text: "Selbstständig/Unternehmer" },
       { text: "Rentner/in" },
       { text: "Schüler/in", disqualify: true },
-      { text: "Azubi/Student" },
+      { text: "Azubi/Student", disqualify: true },
       { text: "Arbeitssuchend/arbeitslos", disqualify: true },
     ],
   },
