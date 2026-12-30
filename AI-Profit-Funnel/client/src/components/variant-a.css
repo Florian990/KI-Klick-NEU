@@ -1,0 +1,71 @@
+/* Scoped to split-test variant A. Overrides the shared colour tokens only there. */
+html.theme-a {
+  --background: 30 25% 97%;
+  --foreground: 20 28% 18%;
+  --border: 18 18% 88%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 28% 18%;
+  --card-border: 18 18% 88%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 28% 18%;
+  --popover-border: 18 18% 88%;
+  --primary: 350 44% 33%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 18 22% 90%;
+  --muted: 18 20% 93%;
+  --muted-foreground: 20 10% 40%;
+  --accent: 355 30% 93%;
+  --accent-foreground: 350 44% 33%;
+  --input: 18 18% 84%;
+  --ring: 350 44% 33%;
+}
+
+.theme-a .va-heading,
+.theme-a h2 {
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+}
+
+.theme-a .va-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+}
+
+/* Quiz answers as a lettered list (A, B, C …) */
+.theme-a div:has(> [data-testid^="quiz-answer-"]) {
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+  counter-reset: answer;
+}
+
+.theme-a [data-testid^="quiz-answer-"] {
+  counter-increment: answer;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border-width: 1px;
+  border-color: hsl(var(--input));
+}
+
+.theme-a [data-testid^="quiz-answer-"]:hover {
+  border-color: hsl(var(--primary));
+}
+
+.theme-a [data-testid^="quiz-answer-"]::before {
+  content: counter(answer, upper-alpha);
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: hsl(var(--primary));
+}
+
+.theme-a [data-testid^="quiz-answer-"] > div {
+  display: none;
+}
+
+.theme-a [data-testid^="quiz-answer-"] > span {
+  text-align: left;
+  font-size: 0.95rem;
+}

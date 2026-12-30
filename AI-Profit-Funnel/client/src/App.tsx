@@ -21,6 +21,9 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={QuizLandingPage} />
+      <Route path="/varianteA">
+        <QuizLandingPage variant="A" />
+      </Route>
       <Route path="/vsl" component={VSLPage} />
       <Route path="/danke" component={DankePage} />
       <Route path="/impressum" component={ImpressumPage} />

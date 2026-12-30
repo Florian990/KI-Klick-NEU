@@ -35,6 +35,15 @@ interface StatsData {
   calendlyOpen: number;
   calendlyBooked: number;
   daily: DailyRow[];
+  variants?: {
+    name: string;
+    page: string;
+    visitors: number;
+    quizStart: number;
+    quizCompleted: number;
+    formSubmitted: number;
+    calendlyOpen: number;
+  }[];
   questionFunnel: {
     id: number;
     label: string;
@@ -524,6 +533,36 @@ export default function AdminStatsPage() {
             </Card>
 
             {/* BEANTWORTETE FRAGEN */}
+            <Card>
+              <CardContent className="p-5 sm:p-6 overflow-x-auto">
+                <h2 className="text-lg font-semibold mb-3">Split-Test: Seitenvergleich</h2>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="text-left text-muted-foreground">
+                      <th className="py-2 pr-3">Seite</th>
+                      <th className="pr-3">Besucher</th>
+                      <th className="pr-3">Quiz gestartet</th>
+                      <th className="pr-3">Qualifiziert</th>
+                      <th className="pr-3">Kontakt</th>
+                      <th>Kalender geklickt</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(stats.variants || []).map((v) => (
+                      <tr key={v.page} className="border-t">
+                        <td className="py-2 pr-3">{v.name}</td>
+                        <td>{v.visitors}</td>
+                        <td>{v.quizStart}</td>
+                        <td>{v.quizCompleted}</td>
+                        <td>{v.formSubmitted}</td>
+                        <td>{v.calendlyOpen}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </CardContent>
+            </Card>
+
             <Card>
               <CardContent className="p-5 sm:p-6">
                 <SectionHeader

@@ -4,6 +4,7 @@ import { useLocation } from "wouter";
 import Quiz, { QuizAnswers } from "@/components/Quiz";
 import LeadForm from "@/components/LeadForm";
 import DisqualifiedMessage from "@/components/DisqualifiedMessage";
+import VariantALayout from "@/components/VariantALayout";
 import { useToast } from "@/hooks/use-toast";
 import { useAnalytics, getTestToken } from "@/hooks/useAnalytics";
 import { apiRequest } from "@/lib/queryClient";
@@ -31,7 +32,7 @@ interface UTMParams {
   utmTerm: string | null;
 }
 
-export default function QuizLandingPage() {
+export default function QuizLandingPage({ variant }: { variant?: "A"; params?: object }) {
   const [funnelState, setFunnelState] = useState<FunnelState>("quiz");
   const [isLoading, setIsLoading] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<QuizAnswers>({});
@@ -68,7 +69,7 @@ export default function QuizLandingPage() {
       utmTerm: params.get("utm_term"),
     });
 
-    trackPageView('/');
+    trackPageView(variant ? `/variante${variant}` : '/');
 
     if (typeof window !== "undefined" && (window as any).fbq) {
       (window as any).fbq("track", "PageView");
@@ -113,6 +114,7 @@ export default function QuizLandingPage() {
         utmContent: utmParams.utmContent,
         utmTerm: utmParams.utmTerm,
         source: "Quiz Funnel",
+        ...(variant ? { variante: variant } : {}),
         ...(testToken ? { test: true, testToken } : {}),
       });
 
@@ -151,6 +153,21 @@ export default function QuizLandingPage() {
       setIsLoading(false);
     }
   };
+
+  // Split-test variants share all funnel logic above; only the layout differs.
+  if (variant === "A") {
+    return (
+      <VariantALayout benefits={benefits}>
+        {funnelState === "quiz" && (
+          <Quiz onComplete={handleQuizComplete} onDisqualify={handleDisqualify} />
+        )}
+        {funnelState === "form" && (
+          <LeadForm onSubmit={handleFormSubmit} isLoading={isLoading} />
+        )}
+        {funnelState === "disqualified" && <DisqualifiedMessage />}
+      </VariantALayout>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background flex flex-col">

@@ -46,7 +46,22 @@ export function aggregateFunnel(
     rows.filter(e => /^quiz_step_\d+$/.test(e.eventType)).map(e => e.visitorId),
   );
   const started = union(ids(["quiz_engaged"]), answered, completed, disqualified);
-  const recordedLanding = pageIds("/");
+  const variants = [
+    { name: "Startseite", page: "/" },
+    { name: "Variante A", page: "/varianteA" },
+  ].map(({ name, page }) => {
+    const cohort = pageIds(page);
+    const within = (set: Set<string>) => Array.from(cohort).filter(id => set.has(id)).length;
+    return {
+      name, page,
+      visitors: cohort.size,
+      quizStart: within(started),
+      quizCompleted: within(completed),
+      formSubmitted: within(submitted),
+      calendlyOpen: within(ids(["calendly_open", "calendly_booked"])),
+    };
+  });
+  const recordedLanding = union(pageIds("/"), pageIds("/varianteA"));
   const landing = union(recordedLanding, started);
 
   const booked = ids(["calendly_booked"]);
@@ -77,6 +92,7 @@ export function aggregateFunnel(
   }
 
   return {
+    variants,
     visitors: landing.size,
     totalPageViews: views.length,
     inferredLandingVisitors: differenceSize(landing, recordedLanding),
