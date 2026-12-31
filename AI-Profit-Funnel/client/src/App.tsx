@@ -24,6 +24,9 @@ function Router() {
       <Route path="/varianteA">
         <QuizLandingPage variant="A" />
       </Route>
+      <Route path="/varianteB">
+        <QuizLandingPage variant="B" />
+      </Route>
       <Route path="/vsl" component={VSLPage} />
       <Route path="/danke" component={DankePage} />
       <Route path="/impressum" component={ImpressumPage} />

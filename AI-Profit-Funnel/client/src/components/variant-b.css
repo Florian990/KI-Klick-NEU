@@ -1,0 +1,80 @@
+/* Scoped to split-test variant B. */
+html.theme-b {
+  --background: 80 20% 96%;
+  --foreground: 160 30% 12%;
+  --border: 140 12% 86%;
+  --card: 0 0% 100%;
+  --card-foreground: 160 30% 12%;
+  --card-border: 140 12% 86%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 160 30% 12%;
+  --popover-border: 140 12% 86%;
+  --primary: 160 65% 22%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 120 12% 90%;
+  --muted: 120 10% 93%;
+  --muted-foreground: 160 8% 38%;
+  --accent: 78 70% 90%;
+  --accent-foreground: 160 65% 18%;
+  --input: 140 10% 82%;
+  --ring: 160 65% 22%;
+}
+
+.theme-b .vb-heading,
+.theme-b h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+}
+
+.theme-b .vb-dark {
+  background: hsl(162 45% 12%);
+  color: #fff;
+}
+
+.theme-b .vb-lime { color: hsl(78 85% 62%); }
+
+.theme-b .vb-dot {
+  background: hsl(78 85% 62%);
+  color: hsl(162 45% 12%);
+}
+
+.theme-b .vb-card {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 1.25rem;
+}
+
+/* Quiz answers as pill buttons with an arrow */
+.theme-b div:has(> [data-testid^="quiz-answer-"]) {
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.theme-b [data-testid^="quiz-answer-"] {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 54px;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  border-color: transparent;
+  background: hsl(var(--muted));
+}
+
+.theme-b [data-testid^="quiz-answer-"]:hover {
+  border-color: hsl(var(--primary));
+  background: hsl(var(--accent));
+}
+
+.theme-b [data-testid^="quiz-answer-"]::after {
+  content: "→";
+  font-weight: 700;
+  color: hsl(var(--primary));
+}
+
+.theme-b [data-testid^="quiz-answer-"] > div { display: none; }
+
+.theme-b [data-testid^="quiz-answer-"] > span {
+  text-align: left;
+  font-size: 0.95rem;
+}

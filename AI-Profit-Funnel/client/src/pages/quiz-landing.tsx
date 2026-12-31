@@ -5,6 +5,7 @@ import Quiz, { QuizAnswers } from "@/components/Quiz";
 import LeadForm from "@/components/LeadForm";
 import DisqualifiedMessage from "@/components/DisqualifiedMessage";
 import VariantALayout from "@/components/VariantALayout";
+import VariantBLayout from "@/components/VariantBLayout";
 import { useToast } from "@/hooks/use-toast";
 import { useAnalytics, getTestToken } from "@/hooks/useAnalytics";
 import { apiRequest } from "@/lib/queryClient";
@@ -32,7 +33,7 @@ interface UTMParams {
   utmTerm: string | null;
 }
 
-export default function QuizLandingPage({ variant }: { variant?: "A"; params?: object }) {
+export default function QuizLandingPage({ variant }: { variant?: "A" | "B"; params?: object }) {
   const [funnelState, setFunnelState] = useState<FunnelState>("quiz");
   const [isLoading, setIsLoading] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<QuizAnswers>({});
@@ -155,9 +156,10 @@ export default function QuizLandingPage({ variant }: { variant?: "A"; params?: o
   };
 
   // Split-test variants share all funnel logic above; only the layout differs.
-  if (variant === "A") {
+  if (variant) {
+    const VariantLayout = variant === "A" ? VariantALayout : VariantBLayout;
     return (
-      <VariantALayout benefits={benefits}>
+      <VariantLayout benefits={benefits}>
         {funnelState === "quiz" && (
           <Quiz onComplete={handleQuizComplete} onDisqualify={handleDisqualify} />
         )}
@@ -165,7 +167,7 @@ export default function QuizLandingPage({ variant }: { variant?: "A"; params?: o
           <LeadForm onSubmit={handleFormSubmit} isLoading={isLoading} />
         )}
         {funnelState === "disqualified" && <DisqualifiedMessage />}
-      </VariantALayout>
+      </VariantLayout>
     );
   }
 

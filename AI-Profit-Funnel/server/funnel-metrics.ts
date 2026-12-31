@@ -49,6 +49,7 @@ export function aggregateFunnel(
   const variants = [
     { name: "Startseite", page: "/" },
     { name: "Variante A", page: "/varianteA" },
+    { name: "Variante B", page: "/varianteB" },
   ].map(({ name, page }) => {
     const cohort = pageIds(page);
     const within = (set: Set<string>) => Array.from(cohort).filter(id => set.has(id)).length;
@@ -61,7 +62,7 @@ export function aggregateFunnel(
       calendlyOpen: within(ids(["calendly_open", "calendly_booked"])),
     };
   });
-  const recordedLanding = union(pageIds("/"), pageIds("/varianteA"));
+  const recordedLanding = union(pageIds("/"), pageIds("/varianteA"), pageIds("/varianteB"));
   const landing = union(recordedLanding, started);
 
   const booked = ids(["calendly_booked"]);
