@@ -31,16 +31,19 @@ export default function VariantBLayout({ children, benefits }: VariantBLayoutPro
             Mit KI neben deinem Job ein zweites Standbein aufbauen
           </h1>
           <p className="mt-4 text-base sm:text-lg">
-            Als Quereinsteiger, ohne dein Gesicht zu zeigen und ohne Vorkenntnisse
+            Als Quereinsteiger, mit 1–2 Stunden am Tag und ohne dein Gesicht zu zeigen
           </p>
-          <p className="mt-3 text-xs opacity-75">
-            350+ erfolgreiche Partner · 90% automatisiert · Keine Vorkenntnisse nötig
+          <p className="vb-lime mt-5 font-semibold">
+            4 Fragen beantworten und loslegen ↓
           </p>
         </div>
       </section>
 
       <main className="max-w-2xl mx-auto px-4 -mt-16">
         <div id="vb-quiz" className="vb-card p-4 sm:p-7 shadow-xl">{children}</div>
+        <p className="mt-3 text-center text-xs text-muted-foreground">
+          350+ erfolgreiche Partner · 90% automatisiert
+        </p>
       </main>
 
       <div className="max-w-2xl mx-auto px-4">
