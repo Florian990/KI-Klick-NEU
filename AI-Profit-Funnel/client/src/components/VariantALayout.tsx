@@ -24,11 +24,7 @@ export default function VariantALayout({ children, benefits }: VariantALayoutPro
   return (
     <div className="min-h-screen bg-background text-foreground">
       <div className="max-w-2xl mx-auto px-4">
-        <header className="flex items-center justify-between py-4">
-          <div className="flex items-center gap-2">
-            <span className="va-heading flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground text-lg">K</span>
-            <span className="va-heading text-sm leading-tight text-primary">KI-Klick<br />Methode</span>
-          </div>
+        <header className="flex justify-end py-4">
           <span className="text-xs text-muted-foreground">Eignungs-Check</span>
         </header>
 
