@@ -28,10 +28,10 @@ export default function VariantBLayout({ children, benefits }: VariantBLayoutPro
         <div className="max-w-2xl mx-auto">
           <span className="vb-lime text-xs font-bold uppercase tracking-widest">Neben dem Job</span>
           <h1 className="vb-heading mt-3 text-3xl sm:text-4xl leading-tight">
-            Lerne, mit KI Webseiten zu erstellen, und bau dir etwas Eigenes auf
+            Mit KI neben deinem Job ein zweites Standbein aufbauen
           </h1>
           <p className="mt-4 text-base sm:text-lg">
-            4 Fragen zeigen dir, ob dieser Weg zu dir passt.
+            Als Quereinsteiger, ohne dein Gesicht zu zeigen und ohne Vorkenntnisse
           </p>
           <p className="mt-3 text-xs opacity-75">
             350+ erfolgreiche Partner · 90% automatisiert · Keine Vorkenntnisse nötig
