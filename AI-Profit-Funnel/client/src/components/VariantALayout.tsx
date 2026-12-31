@@ -38,7 +38,7 @@ export default function VariantALayout({ children, benefits }: VariantALayoutPro
               Eignungs-Check
             </span>
             <h1 className="va-heading mt-4 text-2xl sm:text-3xl leading-tight">
-              Finde in 30 Sekunden heraus, ob du mit der KI-Klick Methode ein zweites Einkommen aufbauen kannst
+              Kannst du dir mit KI ein zweites Einkommen neben dem Job aufbauen?
             </h1>
             <p className="mt-4 text-muted-foreground">
               Beantworte 4 kurze Fragen und finde sofort heraus, ob du geeignet bist.
