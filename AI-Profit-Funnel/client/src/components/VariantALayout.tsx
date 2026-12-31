@@ -41,7 +41,7 @@ export default function VariantALayout({ children, benefits }: VariantALayoutPro
               Finde heraus, wie du neben dem Job mit KI ein zweites Einkommen aufbauen kannst
             </h1>
             <p className="mt-4 text-muted-foreground">
-              Ein paar kurze Fragen genügen und du weißt sofort, ob die KI-Klick Methode zu dir passt.
+              Ein paar kurze Fragen genügen und du weißt sofort, ob das zu dir passt.
             </p>
             <p className="mt-2 text-xs text-muted-foreground">
               350+ erfolgreiche Partner · 90% automatisiert · Keine Vorkenntnisse nötig
