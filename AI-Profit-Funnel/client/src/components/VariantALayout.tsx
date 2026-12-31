@@ -83,12 +83,12 @@ export default function VariantALayout({ children, benefits }: VariantALayoutPro
           <div className="mt-5 flex items-center gap-3">
             <img
               src="/assets/WhatsApp_Image_2025-12-12_at_11.54.15_(1)_1765900281327.jpeg"
-              alt="Florian Benedict"
+              alt="Florian"
               className="h-16 w-16 rounded-full object-cover"
             />
             <div className="text-sm">
-              <p className="font-semibold">Florian Benedict</p>
-              <p className="text-muted-foreground">Gründer der KI-Klick Methode</p>
+              <p className="font-semibold">Florian</p>
+              <p className="text-muted-foreground">Gründer</p>
             </div>
           </div>
         </section>
